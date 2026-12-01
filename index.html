@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SecureCheck | Password Strength Analyzer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">Secure<span>Check</span></div>
+
+        <nav>
+            <a href="#analyzer">Analyzer</a>
+            <a href="#generator">Generator</a>
+            <a href="#tips">Security Tips</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Protect Your Digital Identity</h1>
+
+        <p>
+            Analyze your password strength and generate
+            secure passwords with SecureCheck.
+        </p>
+
+        <a href="#analyzer" class="primary-btn">Get Started</a>
+    </section>
+
+    <main class="container">
+
+        <!-- Password Analyzer -->
+        <section id="analyzer" class="card">
+
+            <h2>Password Strength Analyzer</h2>
+
+            <p class="description">
+                Enter a password to analyze its security.
+            </p>
+
+            <div class="password-input">
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="off"
+                >
+
+                <button id="togglePassword" type="button">
+                    Show
+                </button>
+            </div>
+
+            <!-- Strength -->
+            <div class="strength-section">
+
+                <div class="strength-info">
+                    <span>Password Strength</span>
+                    <span id="strengthText">Not Entered</span>
+                </div>
+
+                <div class="strength-bar">
+                    <div id="strengthProgress"></div>
+                </div>
+
+                <p class="entropy">
+                    Estimated Entropy:
+                    <strong id="entropyValue">0 bits</strong>
+                </p>
+
+            </div>
+
+            <!-- Checklist -->
+            <div class="checklist-section">
+
+                <h3>Password Requirements</h3>
+
+                <ul>
+                    <li id="lengthCheck">✗ At least 8 characters</li>
+                    <li id="uppercaseCheck">✗ Uppercase letter</li>
+                    <li id="lowercaseCheck">✗ Lowercase letter</li>
+                    <li id="numberCheck">✗ Number</li>
+                    <li id="specialCheck">✗ Special character</li>
+                    <li id="patternCheck">✗ No common patterns</li>
+                </ul>
+
+            </div>
+
+            <!-- Suggestions -->
+            <div class="suggestions-section">
+
+                <h3>Recommendations</h3>
+
+                <ul id="suggestionList">
+                    <li>Enter a password to get recommendations.</li>
+                </ul>
+
+            </div>
+
+            <!-- Security Report -->
+            <div class="report-section">
+
+                <h3>Security Report</h3>
+
+                <div class="report-grid">
+
+                    <div class="report-box">
+                        <h2 id="securityScore">0</h2>
+                        <p>Security Score</p>
+                    </div>
+
+                    <div class="report-box">
+                        <h2 id="checksPassed">0/6</h2>
+                        <p>Checks Passed</p>
+                    </div>
+
+                    <div class="report-box">
+                        <h2 id="reportStrength">-</h2>
+                        <p>Strength</p>
+                    </div>
+
+                    <div class="report-box">
+                        <h2 id="issueCount">0</h2>
+                        <p>Issues Found</p>
+                    </div>
+
+                </div>
+
+                <div class="score-circle" id="scoreCircle">
+                    <span id="circleScore">0</span>
+                    <small>/100</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Password Generator -->
+        <section id="generator" class="card">
+
+            <h2>Password Generator</h2>
+
+            <p class="description">
+                Generate a strong and random password.
+            </p>
+
+            <div class="generated-password">
+
+                <input
+                    type="text"
+                    id="generatedPassword"
+                    placeholder="Your generated password"
+                    readonly
+                >
+
+                <button id="copyPassword" type="button">
+                    Copy
+                </button>
+
+            </div>
+
+            <p id="copyMessage"></p>
+
+            <!-- Generated Password Strength -->
+            <div class="generated-strength">
+
+                <div class="strength-info">
+                    <span>Generated Password Strength</span>
+                    <span id="generatedStrengthText">Not Generated</span>
+                </div>
+
+                <div class="strength-bar">
+                    <div id="generatedStrengthProgress"></div>
+                </div>
+
+            </div>
+
+            <!-- Length -->
+            <div class="generator-option">
+
+                <label for="passwordLength">
+                    Password Length:
+                    <strong id="lengthValue">16</strong>
+                </label>
+
+                <input
+                    type="range"
+                    id="passwordLength"
+                    min="8"
+                    max="32"
+                    value="16"
+                >
+
+            </div>
+
+            <!-- Character Options -->
+            <div class="character-options">
+
+                <h3>Include Characters</h3>
+
+                <label>
+                    <input type="checkbox" id="includeUppercase" checked>
+                    Uppercase Letters (A-Z)
+                </label>
+
+                <label>
+                    <input type="checkbox" id="includeLowercase" checked>
+                    Lowercase Letters (a-z)
+                </label>
+
+                <label>
+                    <input type="checkbox" id="includeNumbers" checked>
+                    Numbers (0-9)
+                </label>
+
+                <label>
+                    <input type="checkbox" id="includeSymbols" checked>
+                    Symbols (!@#$)
+                </label>
+
+                <label>
+                    <input type="checkbox" id="excludeSimilar">
+                    Exclude Similar Characters (O, 0, I, l, 1)
+                </label>
+
+            </div>
+
+            <!-- Custom Exclusion -->
+            <div class="custom-exclusion">
+
+                <label for="excludeCharacters">
+                    Characters to exclude (optional)
+                </label>
+
+                <input
+                    type="text"
+                    id="excludeCharacters"
+                    placeholder="Example: @#$%"
+                >
+
+                <small>
+                    These characters will not appear in your generated password.
+                </small>
+
+            </div>
+
+            <button id="generateButton" class="primary-btn">
+                Generate Password
+            </button>
+
+        </section>
+
+        <!-- Security Tips -->
+        <section id="tips" class="card">
+
+            <h2>Security Tips</h2>
+
+            <div class="tips-container">
+
+                <div class="tip-card">
+                    <h3>Use Long Passwords</h3>
+                    <p>
+                        Use passwords containing at least 12-16 characters.
+                    </p>
+                </div>
+
+                <div class="tip-card">
+                    <h3>Mix Character Types</h3>
+                    <p>
+                        Combine uppercase, lowercase, numbers and symbols.
+                    </p>
+                </div>
+
+                <div class="tip-card">
+                    <h3>Avoid Personal Information</h3>
+                    <p>
+                        Avoid using your name, birthday or common words.
+                    </p>
+                </div>
+
+                <div class="tip-card">
+                    <h3>Use Unique Passwords</h3>
+                    <p>
+                        Never reuse the same password across multiple accounts.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <h3>SecureCheck</h3>
+
+        <p>
+            A simple tool to understand and improve password security.
+        </p>
+
+        <p>© 2026 SecureCheck. All Rights Reserved.</p>
+
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="analyzer.js"></script>
+    <script src="suggestions.js"></script>
+    <script src="generator.js"></script>
+    <script src="main.js"></script>
+
+</body>
+</html>
